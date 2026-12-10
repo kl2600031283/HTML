@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Array Methods</title>
+</head>
+<body>
+  <script>
+    const employees = [
+      { id: 101, name: "siri", age: 17, salary: 200000, department: "cse" },
+      { id: 102, name: "karthik", age: 18, salary: 300000, department: "ece" },
+      { id: 103, name: "jaga", age: 15, salary: 400000, department: "mec" },
+      { id: 104, name: "aki", age: 17, salary: 600000, department: "degree" }
+    ];
+
+    console.log(employees);
+
+    // Display all employees
+    for (const emp of employees) {
+      document.write(
+        `${emp.id} ${emp.name} ${emp.age} ${emp.salary} ${emp.department}<br>`
+      );
+    }
+
+    // Names of employees with a salary greater than 100000
+    const employeeNames = employees
+      .filter(emp => emp.salary > 100000)
+      .map(emp => emp.name);
+
+    document.write(
+      `<br>Employees with salary greater than 100000: ${employeeNames.join(", ")}`
+    );
+
+    // Total and average salary
+    const totalSalary = employees.reduce(
+      (sum, emp) => sum + emp.salary,
+      0
+    );
+
+    const averageSalary = totalSalary / employees.length;
+
+    document.write(`<br>Total Salary: ${totalSalary}`);
+    document.write(`<br>Average Salary: ${averageSalary}`);
+
+    // Names of employees whose salary is increased by 10%
+    const employeesWithSalaryIncreased = employees
+      .map(emp => ({
+        ...emp,
+        salary: emp.salary * 1.1
+      }))
+      .map(emp => `${emp.name} (${emp.salary})`)
+      .join(", ");
+
+    document.write(
+      `<br>Employees with salary increased by 10%: ${employeesWithSalaryIncreased}`
+    );
+
+    const cseEmployees = employees.filter(
+      emp => emp.department.toLowerCase() === "cse"
+    );
+
+    document.write(
+      `<br>Employees in the CSE department: ${
+        cseEmployees.map(emp => emp.name).join(", ")
+      }`
+    );
+  </script>
+</body>
+</html>
